@@ -1,0 +1,6 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": ["SSS", "S S", "S T"],
+  "key": { "S": "minecraft:sculk", "T": "minecraft:stick" },
+  "result": { "id": "phantommod:phantom_hand", "count": 1 }
+}
