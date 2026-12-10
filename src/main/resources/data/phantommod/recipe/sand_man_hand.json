@@ -1,0 +1,6 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": ["SSS", "S S", "S T"],
+  "key": { "S": "minecraft:sand", "T": "minecraft:stick" },
+  "result": { "id": "phantommod:sand_man_hand", "count": 1 }
+}
