@@ -1,0 +1,6 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": ["N", "T", "S"],
+  "key": { "N": "minecraft:netherite_ingot", "T": "minecraft:stick", "S": "minecraft:sand" },
+  "result": { "id": "phantommod:sand_scepter", "count": 1 }
+}
