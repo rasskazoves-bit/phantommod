@@ -54,11 +54,18 @@ This document records the requested gameplay and visual requirements. It is a de
 
 ### Ancient City loot
 - Ancient City chests may contain one of the scythe components: blade, shaft, or pommel.
-- Ancient City chests may contain the Ghost King scepter as well as scythe components (blade, shaft, or pommel).
+- Ancient City chests may also contain the Ghost King scepter.
+
+### Ghost King scepter
+- Separate item from the Ghost King sword; these must never be treated as the same weapon.
+- Has a crafting recipe and can also be found in Ancient City chests.
+- Its sole gameplay function is to summon the Ghost King.
+- It does not control undead and does not summon ordinary Ghost minions.
 
 ### Ghost King sword
-- Has a crafting recipe and can also be found in Ancient City chests.
-- Guaranteed drop from the Ghost King.
+- Separate item from the Ghost King scepter.
+- Cannot be crafted or found as ordinary Ancient City chest loot.
+- Guaranteed drop from the Ghost King when it is killed.
 - Deals damage equivalent to a netherite sword.
 - Right-click commands nearby undead to behave like tamed dogs: they retaliate against attackers, attack other hostile mobs, and attack targets their owner/player hits.
 - Holding right-click summons five friendly Ghost mobs.
