@@ -15,11 +15,15 @@ public final class ModItems {
     public static final RegistryObject<Item> GHOST_KING_SCEPTER = register("ghost_king_scepter");
     public static final RegistryObject<Item> SAND_SCEPTER = register("sand_scepter");
 
-    // Scythe crafting components and weapon.
-    public static final RegistryObject<Item> SCYTHE_POMMEL = register("scythe_pommel");
-    public static final RegistryObject<Item> SCYTHE_SHAFT = register("scythe_shaft");
-    public static final RegistryObject<Item> SCYTHE_BLADE = register("scythe_blade");
-    public static final RegistryObject<Item> SCYTHE = register("scythe");
+    // Scythe crafting components are ordinary stackable materials.
+    public static final RegistryObject<Item> SCYTHE_POMMEL = registerComponent("scythe_pommel");
+    public static final RegistryObject<Item> SCYTHE_SHAFT = registerComponent("scythe_shaft");
+    public static final RegistryObject<Item> SCYTHE_BLADE = registerComponent("scythe_blade");
+
+    // The assembled scythe is a durable, single-stack weapon.
+    // 2031 durability matches the vanilla netherite tool durability baseline.
+    public static final RegistryObject<Item> SCYTHE =
+            ITEMS.register("scythe", () -> new Item(new Item.Properties().stacksTo(1).durability(2031)));
 
     // Phantom ranged weapon and uncraftable Ghost King boss drop.
     public static final RegistryObject<Item> PHANTOM_BOW = register("phantom_bow");
@@ -27,6 +31,10 @@ public final class ModItems {
 
     private static RegistryObject<Item> register(String name) {
         return ITEMS.register(name, () -> new Item(new Item.Properties().stacksTo(1)));
+    }
+
+    private static RegistryObject<Item> registerComponent(String name) {
+        return ITEMS.register(name, () -> new Item(new Item.Properties().stacksTo(64)));
     }
 
     private ModItems() {}
