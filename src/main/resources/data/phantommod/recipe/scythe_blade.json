@@ -1,10 +1,11 @@
 {
   "type": "minecraft:crafting_shaped",
-  "pattern": ["NNB", " S ", " S "],
+  "pattern": ["NBN", " S ", " T "],
   "key": {
     "N": "minecraft:netherite_ingot",
     "B": "minecraft:bone",
-    "S": "minecraft:sculk"
+    "S": "minecraft:sculk",
+    "T": "minecraft:stick"
   },
   "result": { "id": "phantommod:scythe_blade", "count": 1 }
 }
