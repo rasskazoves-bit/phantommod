@@ -12,6 +12,6 @@ public final class PhantomMod {
 
     public PhantomMod(FMLJavaModLoadingContext context) {
         ModItems.ITEMS.register(context.getModBusGroup());
-        MinecraftForge.EVENT_BUS.addListener(new ScytheCombatHandler()::onLivingDamage);
+        MinecraftForge.EVENT_BUS.register(new ScytheCombatHandler());
     }
 }
