@@ -1,0 +1,9 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [" B ", " S ", "   "],
+  "key": {
+    "B": "minecraft:bone",
+    "S": "minecraft:sculk"
+  },
+  "result": { "id": "phantommod:scythe_pommel", "count": 1 }
+}
