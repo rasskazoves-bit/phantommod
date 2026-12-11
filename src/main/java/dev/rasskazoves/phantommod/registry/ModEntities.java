@@ -4,7 +4,7 @@ import dev.rasskazoves.phantommod.PhantomMod;
 import dev.rasskazoves.phantommod.entity.GhostEntity;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 import net.minecraftforge.event.entity.EntityAttributeCreationEvent;
@@ -25,7 +25,7 @@ public final class ModEntities {
                     .clientTrackingRange(8)
                     .build(ResourceKey.create(
                             Registries.ENTITY_TYPE,
-                            ResourceLocation.fromNamespaceAndPath(PhantomMod.MOD_ID, "ghost")
+                            Identifier.fromNamespaceAndPath(PhantomMod.MOD_ID, "ghost")
                     ))
     );
 
