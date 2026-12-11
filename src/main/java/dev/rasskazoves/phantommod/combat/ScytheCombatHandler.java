@@ -5,6 +5,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraftforge.event.entity.living.LivingDamageEvent;
+import net.minecraftforge.eventbus.api.listener.SubscribeEvent;
 
 /**
  * Prototype for the Phantom Hand + scythe lifesteal interaction.
@@ -13,6 +14,7 @@ import net.minecraftforge.event.entity.living.LivingDamageEvent;
  * Hand in the offhand activates the scythe's dedicated lifesteal effect.
  */
 public final class ScytheCombatHandler {
+    @SubscribeEvent
     public void onLivingDamage(LivingDamageEvent event) {
         Entity attacker = event.getSource().getEntity();
         if (!(attacker instanceof Player player) || player.level().isClientSide()) {
