@@ -1,9 +1,10 @@
 {
   "type": "minecraft:crafting_shaped",
-  "pattern": [" SBS", "S  B", " SBS"],
+  "pattern": [" BS", "SCS", " SB"],
   "key": {
     "B": "minecraft:bone",
-    "S": "minecraft:string"
+    "S": "minecraft:string",
+    "C": "minecraft:sculk"
   },
   "result": { "id": "phantommod:phantom_bow", "count": 1 }
 }
