@@ -54,7 +54,7 @@ This document records the requested gameplay and visual requirements. It is a de
 
 ### Ancient City loot
 - Ancient City chests may contain one of the scythe components: blade, shaft, or pommel.
-- Ancient City chests may contain the Ghost King scepter.
+- Ancient City chests may contain the Ghost King scepter as well as scythe components (blade, shaft, or pommel).
 
 ### Ghost King sword
 - Cannot be crafted.
