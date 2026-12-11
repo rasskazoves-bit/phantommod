@@ -1,0 +1,43 @@
+package dev.rasskazoves.phantommod.registry;
+
+import dev.rasskazoves.phantommod.PhantomMod;
+import dev.rasskazoves.phantommod.entity.GhostEntity;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.MobCategory;
+import net.minecraftforge.event.entity.EntityAttributeCreationEvent;
+import net.minecraftforge.eventbus.api.listener.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
+import net.minecraftforge.registries.DeferredRegister;
+import net.minecraftforge.registries.ForgeRegistries;
+import net.minecraftforge.registries.RegistryObject;
+
+public final class ModEntities {
+    public static final DeferredRegister<EntityType<?>> ENTITY_TYPES =
+            DeferredRegister.create(ForgeRegistries.ENTITY_TYPES, PhantomMod.MOD_ID);
+
+    public static final RegistryObject<EntityType<GhostEntity>> GHOST = ENTITY_TYPES.register(
+            "ghost",
+            () -> EntityType.Builder.of(GhostEntity::new, MobCategory.MONSTER)
+                    .sized(0.6F, 1.95F)
+                    .clientTrackingRange(8)
+                    .build(ResourceKey.create(
+                            Registries.ENTITY_TYPE,
+                            ResourceLocation.fromNamespaceAndPath(PhantomMod.MOD_ID, "ghost")
+                    ))
+    );
+
+    private ModEntities() {}
+
+    @Mod.EventBusSubscriber(modid = PhantomMod.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD)
+    public static final class Attributes {
+        private Attributes() {}
+
+        @SubscribeEvent
+        public static void registerEntityAttributes(EntityAttributeCreationEvent event) {
+            event.put(GHOST.get(), GhostEntity.createAttributes().build());
+        }
+    }
+}
