@@ -1,6 +1,8 @@
 package dev.rasskazoves.phantommod;
 
+import dev.rasskazoves.phantommod.combat.ScytheCombatHandler;
 import dev.rasskazoves.phantommod.registry.ModItems;
+import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.fml.common.Mod;
 import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 
@@ -10,5 +12,6 @@ public final class PhantomMod {
 
     public PhantomMod(FMLJavaModLoadingContext context) {
         ModItems.ITEMS.register(context.getModBusGroup());
+        MinecraftForge.EVENT_BUS.register(new ScytheCombatHandler());
     }
 }
