@@ -25,12 +25,27 @@ public final class ModItems {
     public static final RegistryObject<Item> SCYTHE =
             ITEMS.register("scythe", () -> new Item(new Item.Properties().stacksTo(1).durability(2031)));
 
+    // Unique boss armor. These items are equippable but intentionally have no recipes.
+    public static final RegistryObject<Item> PHANTOM_HELMET = registerArmor("phantom_helmet", net.minecraft.world.entity.EquipmentSlot.HEAD);
+    public static final RegistryObject<Item> PHANTOM_CHESTPLATE = registerArmor("phantom_chestplate", net.minecraft.world.entity.EquipmentSlot.CHEST);
+    public static final RegistryObject<Item> PHANTOM_LEGGINGS = registerArmor("phantom_leggings", net.minecraft.world.entity.EquipmentSlot.LEGS);
+    public static final RegistryObject<Item> PHANTOM_BOOTS = registerArmor("phantom_boots", net.minecraft.world.entity.EquipmentSlot.FEET);
+
+    public static final RegistryObject<Item> SAND_HELMET = registerArmor("sand_helmet", net.minecraft.world.entity.EquipmentSlot.HEAD);
+    public static final RegistryObject<Item> SAND_CHESTPLATE = registerArmor("sand_chestplate", net.minecraft.world.entity.EquipmentSlot.CHEST);
+    public static final RegistryObject<Item> SAND_LEGGINGS = registerArmor("sand_leggings", net.minecraft.world.entity.EquipmentSlot.LEGS);
+    public static final RegistryObject<Item> SAND_BOOTS = registerArmor("sand_boots", net.minecraft.world.entity.EquipmentSlot.FEET);
+
     // Phantom ranged weapon and uncraftable Ghost King boss drop.
     public static final RegistryObject<Item> PHANTOM_BOW = register("phantom_bow");
     public static final RegistryObject<Item> GHOST_KING_SWORD = register("ghost_king_sword");
 
     private static RegistryObject<Item> register(String name) {
         return ITEMS.register(name, () -> new Item(new Item.Properties().stacksTo(1)));
+    }
+
+    private static RegistryObject<Item> registerArmor(String name, net.minecraft.world.entity.EquipmentSlot slot) {
+        return ITEMS.register(name, () -> new Item(new Item.Properties().stacksTo(1).equippable(slot)));
     }
 
     private static RegistryObject<Item> registerComponent(String name) {
