@@ -31,13 +31,35 @@ This document records the requested gameplay and visual requirements. It is a de
 - Projectiles travel in a perfectly straight line without drop or random deviation.
 
 ### Phantom armor
+- Cannot be crafted; it is a unique boss-drop armor set.
 - Appearance: very old, weathered netherite armor.
+- Set bonuses activate only while all four armor slots are occupied by Phantom armor; missing even one piece disables all set effects.
 - Grants Night Vision.
+- Allows the wearer to become invisible and intangible for 10 seconds.
+- During the Phantom form, movement speed is multiplied by 5 and movement is completely silent.
+- Allows creative-style flight.
+- Reduces incoming damage by 50%.
+- Makes the wearer invisible to mobs (mobs do not detect/target the wearer).
+- The Ghost King always drops the complete four-piece Phantom armor set on death.
 
 ## Sand Man equipment
+
+### Sand Man Hand
 - Combining Sand Man Hand with a weapon creates its Sand Man variant.
 - Sand Man weapons knock targets back like the Sand Man's hand attack.
 - A weapon cannot simultaneously be both a Phantom and Sand Man variant.
+
+### Sand armor
+- Cannot be crafted; it is a unique boss-drop armor set.
+- Set bonuses activate only while all four armor slots are occupied by Sand armor; missing even one piece disables all set effects.
+- Allows the wearer to disperse into sand and re-form, and move freely inside sand.
+- This sand-travel effect is cancelled if the sand the wearer is travelling through is dug up/removed.
+- Allows the wearer to throw sand blocks as projectiles; hits deal damage.
+- Completely negates knockback and reduces incoming damage by 50%.
+- Can create a row/formation of five sand blocks directly in front of the wearer. These blocks have no gravity, launch mobs and players above them into the air, and deal damage to them.
+- Allows the wearer to move/teleport to the last block in the created five-block formation.
+- Allows the wearer to increase their size by eating sand.
+- The Sand Man always drops the complete four-piece Sand armor set on death.
 
 ## Ghosts and Ghost King
 
@@ -47,10 +69,14 @@ This document records the requested gameplay and visual requirements. It is a de
 - Receives 50% of incoming damage.
 - Uses ordinary melee hand attacks.
 - Can equip Phantom armor pieces, the scythe, and the Phantom sword.
+- Ordinary Ghosts must never spawn wearing a complete Phantom armor set.
 - Has 10 health points.
 - Burns in sunlight.
 - Replaces the Warden when a sculk shrieker summons it.
-- On death drops one sculk block, all equipped armor, and all held items.
+- On death, drops only the equipment it actually had equipped (worn armor and held/equipped gear); it does not receive a guaranteed full armor set or unrelated bonus equipment.
+
+### Sand Man boss
+- The Sand Man is a boss and always drops the complete four-piece Sand armor set on death.
 
 ### Ancient City loot
 - Ancient City chests may contain one of the scythe components: blade, shaft, or pommel.
@@ -79,6 +105,8 @@ This document records the requested gameplay and visual requirements. It is a de
 ## Implementation notes / open design decisions
 - Exact duration, amplifier, and visual presentation of the generic Phantom Hand status effect are not yet specified.
 - Exact stats, cooldowns, range, and duration for parry, scythe lunge, Ghost King commands, and Ghost summoning are not yet specified.
+- Exact cooldown/activation method for the Phantom armor's 10-second form and exact size limits/consumption amount for Sand armor growth remain to be specified.
+- Exact projectile damage and cooldowns for thrown sand, and the damage/launch strength of the five-block sand formation, remain to be specified.
 - The precise trigger/ownership semantics for replacing the Warden with a Ghost at a sculk shrieker need implementation-level validation against Minecraft/Forge 1.21.11.
 - Drop behavior should avoid duplicating equipment or held items.
 - The "50 durability" restoration should be capped at the scythe's maximum durability.
