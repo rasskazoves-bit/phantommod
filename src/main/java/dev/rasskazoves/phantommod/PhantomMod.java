@@ -8,7 +8,7 @@ import net.minecraftforge.fml.javafmlmod.FMLJavaModLoadingContext;
 public final class PhantomMod {
     public static final String MOD_ID = "phantommod";
 
-    public PhantomMod() {
-        ModItems.ITEMS.register(FMLJavaModLoadingContext.get().getModEventBus());
+    public PhantomMod(FMLJavaModLoadingContext context) {
+        ModItems.ITEMS.register(context.getModEventBus());
     }
 }
