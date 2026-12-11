@@ -57,7 +57,7 @@ This document records the requested gameplay and visual requirements. It is a de
 - Ancient City chests may contain the Ghost King scepter as well as scythe components (blade, shaft, or pommel).
 
 ### Ghost King sword
-- Cannot be crafted.
+- Has a crafting recipe and can also be found in Ancient City chests.
 - Guaranteed drop from the Ghost King.
 - Deals damage equivalent to a netherite sword.
 - Right-click commands nearby undead to behave like tamed dogs: they retaliate against attackers, attack other hostile mobs, and attack targets their owner/player hits.
