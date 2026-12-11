@@ -8,5 +8,13 @@
   "item.phantommod.scythe_blade": "Лезвие косы",
   "item.phantommod.scythe": "Коса",
   "item.phantommod.phantom_bow": "Призрачный лук",
-  "item.phantommod.ghost_king_sword": "Меч Короля приведений"
+  "item.phantommod.ghost_king_sword": "Меч Короля приведений",
+  "item.phantommod.phantom_helmet": "Шлем фантома",
+  "item.phantommod.phantom_chestplate": "Нагрудник фантома",
+  "item.phantommod.phantom_leggings": "Поножи фантома",
+  "item.phantommod.phantom_boots": "Ботинки фантома",
+  "item.phantommod.sand_helmet": "Песочный шлем",
+  "item.phantommod.sand_chestplate": "Песочная кираса",
+  "item.phantommod.sand_leggings": "Песочные поножи",
+  "item.phantommod.sand_boots": "Песочные ботинки"
 }
