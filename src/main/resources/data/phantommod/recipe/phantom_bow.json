@@ -1,6 +1,6 @@
 {
   "type": "minecraft:crafting_shaped",
-  "pattern": [" BS", "SCS", " SB"],
+  "pattern": ["BS ", " SC", "B S"],
   "key": {
     "B": "minecraft:bone",
     "S": "minecraft:string",
