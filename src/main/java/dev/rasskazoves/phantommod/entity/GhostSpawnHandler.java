@@ -2,7 +2,6 @@ package dev.rasskazoves.phantommod.entity;
 
 import dev.rasskazoves.phantommod.registry.ModEntities;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.Mob;
 import net.minecraft.world.entity.MobSpawnType;
 import net.minecraft.world.entity.monster.warden.Warden;
 import net.minecraft.world.level.Level;
@@ -20,8 +19,7 @@ public final class GhostSpawnHandler {
         Level level = event.getLevel();
         if (level.isClientSide()
                 || !(entity instanceof Warden warden)
-                || !(entity instanceof Mob mob)
-                || mob.getSpawnType() != MobSpawnType.TRIGGERED) {
+                || warden.getSpawnType() != MobSpawnType.TRIGGERED) {
             return;
         }
 
