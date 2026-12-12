@@ -25,6 +25,13 @@ public class GhostEntity extends Monster {
     public GhostEntity(EntityType<? extends Monster> type, Level level) {
         super(type, level);
         this.setCanPickUpLoot(true);
+        // Equipment picked up by a Ghost is always retained as loot on death.
+        this.setDropChance(net.minecraft.world.entity.EquipmentSlot.MAINHAND, 1.0F);
+        this.setDropChance(net.minecraft.world.entity.EquipmentSlot.OFFHAND, 1.0F);
+        this.setDropChance(net.minecraft.world.entity.EquipmentSlot.HEAD, 1.0F);
+        this.setDropChance(net.minecraft.world.entity.EquipmentSlot.CHEST, 1.0F);
+        this.setDropChance(net.minecraft.world.entity.EquipmentSlot.LEGS, 1.0F);
+        this.setDropChance(net.minecraft.world.entity.EquipmentSlot.FEET, 1.0F);
     }
 
     public static AttributeSupplier.Builder createAttributes() {
