@@ -1,6 +1,7 @@
 package dev.rasskazoves.phantommod.registry;
 
 import dev.rasskazoves.phantommod.PhantomMod;
+import dev.rasskazoves.phantommod.item.ScytheItem;
 import net.minecraft.world.item.Item;
 import net.minecraftforge.registries.DeferredRegister;
 import net.minecraftforge.registries.ForgeRegistries;
@@ -22,7 +23,7 @@ public final class ModItems {
 
     // The assembled scythe is a durable, single-stack weapon.
     public static final RegistryObject<Item> SCYTHE =
-            ITEMS.register("scythe", () -> new Item(new Item.Properties().stacksTo(1).durability(2031)));
+            ITEMS.register("scythe", ScytheItem::new);
 
     // Unique boss armor. These items are equippable and intentionally have no recipes.
     public static final RegistryObject<Item> PHANTOM_HELMET = registerArmor("phantom_helmet", net.minecraft.world.entity.EquipmentSlot.HEAD);
