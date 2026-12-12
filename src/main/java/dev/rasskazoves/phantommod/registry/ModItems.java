@@ -21,11 +21,10 @@ public final class ModItems {
     public static final RegistryObject<Item> SCYTHE_BLADE = registerComponent("scythe_blade");
 
     // The assembled scythe is a durable, single-stack weapon.
-    // 2031 durability matches the vanilla netherite tool durability baseline.
     public static final RegistryObject<Item> SCYTHE =
             ITEMS.register("scythe", () -> new Item(new Item.Properties().stacksTo(1).durability(2031)));
 
-    // Unique boss armor. These items are equippable but intentionally have no recipes.
+    // Unique boss armor. These items are equippable and intentionally have no recipes.
     public static final RegistryObject<Item> PHANTOM_HELMET = registerArmor("phantom_helmet", net.minecraft.world.entity.EquipmentSlot.HEAD);
     public static final RegistryObject<Item> PHANTOM_CHESTPLATE = registerArmor("phantom_chestplate", net.minecraft.world.entity.EquipmentSlot.CHEST);
     public static final RegistryObject<Item> PHANTOM_LEGGINGS = registerArmor("phantom_leggings", net.minecraft.world.entity.EquipmentSlot.LEGS);
@@ -36,7 +35,9 @@ public final class ModItems {
     public static final RegistryObject<Item> SAND_LEGGINGS = registerArmor("sand_leggings", net.minecraft.world.entity.EquipmentSlot.LEGS);
     public static final RegistryObject<Item> SAND_BOOTS = registerArmor("sand_boots", net.minecraft.world.entity.EquipmentSlot.FEET);
 
-    // Phantom ranged weapon and uncraftable Ghost King boss drop.
+    // Phantom sword is distinct from the Ghost King boss-only sword.
+    public static final RegistryObject<Item> PHANTOM_SWORD =
+            ITEMS.register("phantom_sword", () -> new Item(new Item.Properties().stacksTo(1).durability(2031)));
     public static final RegistryObject<Item> PHANTOM_BOW = register("phantom_bow");
     public static final RegistryObject<Item> GHOST_KING_SWORD = register("ghost_king_sword");
 
