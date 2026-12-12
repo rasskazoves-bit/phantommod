@@ -2,6 +2,7 @@ package dev.rasskazoves.phantommod.registry;
 
 import dev.rasskazoves.phantommod.PhantomMod;
 import dev.rasskazoves.phantommod.entity.GhostEntity;
+import dev.rasskazoves.phantommod.entity.GhostKingEntity;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.Identifier;
@@ -29,6 +30,17 @@ public final class ModEntities {
                     ))
     );
 
+    public static final RegistryObject<EntityType<GhostKingEntity>> GHOST_KING = ENTITY_TYPES.register(
+            "ghost_king",
+            () -> EntityType.Builder.of(GhostKingEntity::new, MobCategory.MONSTER)
+                    .sized(1.0F, 2.9F)
+                    .clientTrackingRange(10)
+                    .build(ResourceKey.create(
+                            Registries.ENTITY_TYPE,
+                            Identifier.fromNamespaceAndPath(PhantomMod.MOD_ID, "ghost_king")
+                    ))
+    );
+
     private ModEntities() {}
 
     @Mod.EventBusSubscriber(modid = PhantomMod.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD)
@@ -38,6 +50,7 @@ public final class ModEntities {
         @SubscribeEvent
         public static void registerEntityAttributes(EntityAttributeCreationEvent event) {
             event.put(GHOST.get(), GhostEntity.createAttributes().build());
+            event.put(GHOST_KING.get(), GhostKingEntity.createAttributes().build());
         }
     }
 }
