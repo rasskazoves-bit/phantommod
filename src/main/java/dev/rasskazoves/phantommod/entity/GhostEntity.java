@@ -1,9 +1,10 @@
 package dev.rasskazoves.phantommod.entity;
 
+import dev.rasskazoves.phantommod.registry.ModItems;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -16,33 +17,32 @@ import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.entity.EquipmentSlot;
-import dev.rasskazoves.phantommod.registry.ModItems;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 
 /**
- * First gameplay implementation of the ordinary Phantom & Sand King ghost.
- * Visuals, wall-phasing movement and equipment-specific AI remain separate tasks.
+ * Ordinary Ghost mob. Rendering and shrieker replacement are registered separately.
  */
 public class GhostEntity extends Monster {
     public GhostEntity(EntityType<? extends Monster> type, Level level) {
         super(type, level);
         this.setCanPickUpLoot(true);
-        // Equipment picked up by a Ghost is always retained as loot on death.
-        this.setDropChance(net.minecraft.world.entity.EquipmentSlot.MAINHAND, 1.0F);
-        this.setDropChance(net.minecraft.world.entity.EquipmentSlot.OFFHAND, 1.0F);
-        this.setDropChance(net.minecraft.world.entity.EquipmentSlot.HEAD, 1.0F);
-        this.setDropChance(net.minecraft.world.entity.EquipmentSlot.CHEST, 1.0F);
-        this.setDropChance(net.minecraft.world.entity.EquipmentSlot.LEGS, 1.0F);
-        this.setDropChance(net.minecraft.world.entity.EquipmentSlot.FEET, 1.0F);
+        // Only equipment actually carried by this Ghost is eligible to drop.
+        this.setDropChance(EquipmentSlot.MAINHAND, 1.0F);
+        this.setDropChance(EquipmentSlot.OFFHAND, 1.0F);
+        this.setDropChance(EquipmentSlot.HEAD, 1.0F);
+        this.setDropChance(EquipmentSlot.CHEST, 1.0F);
+        this.setDropChance(EquipmentSlot.LEGS, 1.0F);
+        this.setDropChance(EquipmentSlot.FEET, 1.0F);
 
-        // A Ghost may appear with pieces of Phantom gear, but never a complete set.
+        // A Ghost may spawn with zero to three Phantom armor pieces, never a full set.
         int armorPieces = this.random.nextInt(4);
         EquipmentSlot[] armorSlots = {
                 EquipmentSlot.HEAD, EquipmentSlot.CHEST,
                 EquipmentSlot.LEGS, EquipmentSlot.FEET
         };
-        net.minecraft.world.item.Item[] armorItems = {
+        Item[] armorItems = {
                 ModItems.PHANTOM_HELMET.get(), ModItems.PHANTOM_CHESTPLATE.get(),
                 ModItems.PHANTOM_LEGGINGS.get(), ModItems.PHANTOM_BOOTS.get()
         };
@@ -51,14 +51,17 @@ public class GhostEntity extends Monster {
             EquipmentSlot slot = armorSlots[selected];
             armorSlots[selected] = armorSlots[i];
             armorSlots[i] = slot;
-            net.minecraft.world.item.Item armorItem = armorItems[selected];
+            Item armorItem = armorItems[selected];
             armorItems[selected] = armorItems[i];
             armorItems[i] = armorItem;
-            this.setItemSlot(slot, new net.minecraft.world.item.ItemStack(armorItem));
+            this.setItemSlot(slot, new ItemStack(armorItem));
         }
+
+        // Scythe and Phantom sword are distinct possible held weapons.
         if (this.random.nextInt(5) == 0) {
-            this.setItemSlot(EquipmentSlot.MAINHAND,
-                    new net.minecraft.world.item.ItemStack(ModItems.SCYTHE.get()));
+            this.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(ModItems.SCYTHE.get()));
+        } else if (this.random.nextInt(5) == 0) {
+            this.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(ModItems.PHANTOM_SWORD.get()));
         }
     }
 
@@ -86,8 +89,7 @@ public class GhostEntity extends Monster {
         super.tick();
         if (!this.level().isClientSide()) {
             // When a target is hidden by terrain, the Ghost phases and flies directly
-            // toward it instead of routing around walls. Restore ordinary physics
-            // as soon as line of sight is clear.
+            // toward it instead of routing around walls.
             LivingEntity target = this.getTarget();
             boolean phasing = target != null && target.isAlive() && !this.hasLineOfSight(target);
             this.noPhysics = phasing;
@@ -99,7 +101,6 @@ public class GhostEntity extends Monster {
                 );
             }
         }
-        // Like other undead mobs, an exposed ghost catches fire in daylight.
         long timeOfDay = Math.floorMod(this.level().getDayTime(), 24000L);
         boolean daytime = timeOfDay < 12000L;
         if (!this.level().isClientSide()
