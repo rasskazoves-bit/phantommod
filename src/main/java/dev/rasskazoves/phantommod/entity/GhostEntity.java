@@ -51,7 +51,10 @@ public class GhostEntity extends Monster {
             EquipmentSlot slot = armorSlots[selected];
             armorSlots[selected] = armorSlots[i];
             armorSlots[i] = slot;
-            this.setItemSlot(slot, new net.minecraft.world.item.ItemStack(armorItems[selected]));
+            net.minecraft.world.item.Item armorItem = armorItems[selected];
+            armorItems[selected] = armorItems[i];
+            armorItems[i] = armorItem;
+            this.setItemSlot(slot, new net.minecraft.world.item.ItemStack(armorItem));
         }
         if (this.random.nextInt(5) == 0) {
             this.setItemSlot(EquipmentSlot.MAINHAND,
