@@ -79,7 +79,10 @@ This document records the requested gameplay and visual requirements. It is a de
 
 ### Sand Man boss
 - Maximum health: 100 HP (50 hearts).
-- The Sand Man is a boss and always drops the complete four-piece Sand armor set on death.
+- Always appears equipped with the complete four-piece Sand armor set and a Sand Man Hand.
+- Uses all abilities and effects of the complete Sand armor set and Sand Man Hand.
+- Has no additional abilities beyond those provided by that equipment.
+- Always drops the complete four-piece Sand armor set on death.
 
 ### Ancient City loot
 - Ancient City chests may contain one of the scythe components: blade, shaft, or pommel.
@@ -107,6 +110,9 @@ This document records the requested gameplay and visual requirements. It is a de
 
 ### Ghost King boss
 - Maximum health: 100 HP (50 hearts).
+- Receives only 50% of incoming damage (50% damage reduction).
+- Attacks with a forward dash: first pauses briefly before the attack, then rapidly moves straight forward.
+- Applies the Phantom Hand effect to every entity along the dash path.
 - The Ghost King always drops the complete four-piece Phantom armor set on death.
 
 ### Visual direction
