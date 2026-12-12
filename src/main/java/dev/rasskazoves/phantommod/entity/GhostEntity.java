@@ -47,6 +47,15 @@ public class GhostEntity extends Monster {
     }
 
     @Override
+    public void tick() {
+        super.tick();
+        // Like other undead mobs, an exposed ghost catches fire in daylight.
+        if (!this.level().isClientSide() && this.isSunBurnTick()) {
+            this.setSecondsOnFire(8);
+        }
+    }
+
+    @Override
     public boolean hurtServer(ServerLevel level, DamageSource source, float amount) {
         return super.hurtServer(level, source, amount * 0.5F);
     }
