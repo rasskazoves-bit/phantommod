@@ -2,6 +2,7 @@ package dev.rasskazoves.phantommod;
 
 import dev.rasskazoves.phantommod.combat.ScytheCombatHandler;
 import dev.rasskazoves.phantommod.combat.ArmorSetHandler;
+import dev.rasskazoves.phantommod.entity.GhostSpawnHandler;
 import dev.rasskazoves.phantommod.registry.ModEntities;
 import dev.rasskazoves.phantommod.registry.ModItems;
 import net.minecraftforge.common.MinecraftForge;
@@ -17,5 +18,6 @@ public final class PhantomMod {
         ModEntities.ENTITY_TYPES.register(context.getModBusGroup());
         MinecraftForge.EVENT_BUS.register(new ScytheCombatHandler());
         MinecraftForge.EVENT_BUS.register(new ArmorSetHandler());
+        MinecraftForge.EVENT_BUS.register(new GhostSpawnHandler());
     }
 }
