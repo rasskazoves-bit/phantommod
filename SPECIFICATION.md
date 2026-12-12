@@ -78,6 +78,7 @@ This document records the requested gameplay and visual requirements. It is a de
 - On death, drops only the equipment it actually had equipped (worn armor and held/equipped gear); it does not receive a guaranteed full armor set or unrelated bonus equipment.
 
 ### Sand Man boss
+- Maximum health: 100 HP (50 hearts).
 - The Sand Man is a boss and always drops the complete four-piece Sand armor set on death.
 
 ### Ancient City loot
@@ -103,6 +104,10 @@ This document records the requested gameplay and visual requirements. It is a de
 - Right-click commands nearby undead to behave like tamed dogs: they retaliate against attackers, attack other hostile mobs, and attack targets their owner/player hits.
 - Holding right-click summons five friendly Ghost mobs.
 - Undead controlled by the sword follow the player like dogs.
+
+### Ghost King boss
+- Maximum health: 100 HP (50 hearts).
+- The Ghost King always drops the complete four-piece Phantom armor set on death.
 
 ### Visual direction
 - Ghost King resembles the central creature in the first supplied reference: tall, spiked crown, glowing eyes, long robe, chains and dark armor details.
