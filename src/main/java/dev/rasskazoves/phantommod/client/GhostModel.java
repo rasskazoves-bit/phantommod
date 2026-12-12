@@ -24,11 +24,38 @@ public final class GhostModel extends EntityModel<LivingEntityRenderState> {
         MeshDefinition mesh = new MeshDefinition();
         PartDefinition root = mesh.getRoot();
 
-        root.addOrReplaceChild("head",
+        PartDefinition head = root.addOrReplaceChild("head",
                 CubeListBuilder.create()
                         .texOffs(0, 0)
                         .addBox(-4.0F, -8.0F, -4.0F, 8.0F, 8.0F, 8.0F),
                 PartPose.offset(0.0F, -16.0F, 0.0F));
+
+        // Tall, spiked crown matching the Ghost's spectral royal silhouette.
+        head.addOrReplaceChild("crown_band",
+                CubeListBuilder.create()
+                        .texOffs(0, 48)
+                        .addBox(-4.5F, -9.5F, -4.5F, 9.0F, 2.0F, 9.0F),
+                PartPose.ZERO);
+        head.addOrReplaceChild("crown_front_spike",
+                CubeListBuilder.create()
+                        .texOffs(38, 48)
+                        .addBox(-0.75F, -14.0F, -4.0F, 1.5F, 5.0F, 1.5F),
+                PartPose.ZERO);
+        head.addOrReplaceChild("crown_left_spike",
+                CubeListBuilder.create()
+                        .texOffs(44, 48)
+                        .addBox(-4.0F, -12.0F, -0.75F, 1.5F, 4.0F, 1.5F),
+                PartPose.ZERO);
+        head.addOrReplaceChild("crown_right_spike",
+                CubeListBuilder.create()
+                        .texOffs(50, 48)
+                        .addBox(2.5F, -12.0F, -0.75F, 1.5F, 4.0F, 1.5F),
+                PartPose.ZERO);
+        head.addOrReplaceChild("crown_rear_spike",
+                CubeListBuilder.create()
+                        .texOffs(56, 48)
+                        .addBox(-0.75F, -12.0F, 2.5F, 1.5F, 4.0F, 1.5F),
+                PartPose.ZERO);
 
         root.addOrReplaceChild("robe",
                 CubeListBuilder.create()
