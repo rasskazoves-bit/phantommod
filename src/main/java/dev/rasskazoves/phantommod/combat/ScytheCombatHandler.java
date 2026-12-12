@@ -7,10 +7,12 @@ import java.util.WeakHashMap;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.event.entity.living.LivingAttackEvent;
 import net.minecraftforge.event.entity.living.LivingDamageEvent;
+import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraftforge.eventbus.api.listener.SubscribeEvent;
 
 /** Scythe combat: combo strikes, frontal parry, shield disabling and airborne lunge. */
@@ -21,6 +23,24 @@ public final class ScytheCombatHandler {
     private static final float SCYTHE_BONUS_DAMAGE = 7.0F;
     private final Map<Player, ComboState> combos = new WeakHashMap<>();
     private final Map<Player, Integer> lastLungeTicks = new WeakHashMap<>();
+
+
+    /** The scythe occupies both hands: prevent offhand item/block interactions. */
+    @SubscribeEvent
+    public void onOffhandItemUse(PlayerInteractEvent.RightClickItem event) {
+        if (event.getHand() == InteractionHand.OFF_HAND
+                && event.getEntity().getMainHandItem().is(ModItems.SCYTHE.get())) {
+            event.setCanceled(true);
+        }
+    }
+
+    @SubscribeEvent
+    public void onOffhandBlockUse(PlayerInteractEvent.RightClickBlock event) {
+        if (event.getHand() == InteractionHand.OFF_HAND
+                && event.getEntity().getMainHandItem().is(ModItems.SCYTHE.get())) {
+            event.setCanceled(true);
+        }
+    }
 
     @SubscribeEvent
     public void onLivingAttack(LivingAttackEvent event) {
