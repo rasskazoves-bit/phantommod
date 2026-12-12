@@ -20,6 +20,7 @@ This document records the requested gameplay and visual requirements. It is a de
 - The scythe's Phantom Hand behavior is this dedicated lifesteal effect, not the generic Phantom Hand debuff.
 
 ### Phantom Hand
+- Crafting recipe: exactly one stick and six sculk blocks (the `minecraft:sculk` block item), arranged in a shaped 3x3 recipe.
 - Combining it with a weapon on a crafting table creates a Phantom weapon and adds the Russian suffix "фантома" to its displayed name (for example, "меч фантома").
 - Phantom weapons apply the Phantom Hand effect on hit.
 - A weapon cannot simultaneously have both Phantom and Sand Man variants.
@@ -45,6 +46,7 @@ This document records the requested gameplay and visual requirements. It is a de
 ## Sand Man equipment
 
 ### Sand Man Hand
+- Crafting recipe: exactly one stick and six sand blocks (`minecraft:sand`), arranged in a shaped 3x3 recipe.
 - Combining Sand Man Hand with a weapon creates its Sand Man variant.
 - Sand Man weapons knock targets back like the Sand Man's hand attack.
 - A weapon cannot simultaneously be both a Phantom and Sand Man variant.
@@ -81,6 +83,11 @@ This document records the requested gameplay and visual requirements. It is a de
 ### Ancient City loot
 - Ancient City chests may contain one of the scythe components: blade, shaft, or pommel.
 - Ancient City chests may also contain the Ghost King scepter.
+
+### Sand Man scepter
+- Separate item from both Ghost King items.
+- Its sole gameplay function is to summon the Sand Man boss.
+- It does not summon Ghosts or the Ghost King and does not control undead.
 
 ### Ghost King scepter
 - Separate item from the Ghost King sword; these must never be treated as the same weapon.
