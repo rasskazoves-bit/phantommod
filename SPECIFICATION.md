@@ -42,6 +42,7 @@ This document records the requested gameplay and visual requirements. It is a de
 - Reduces incoming damage by 50%.
 - Makes the wearer invisible to mobs (mobs do not detect/target the wearer).
 - The Ghost King always drops the complete four-piece Phantom armor set on death.
+- Additionally, the Ghost King always drops the Ghost King sword as a guaranteed drop. The sword retains all previously specified functions: right-click commands nearby undead to follow and fight for the player, and holding right-click summons five friendly Ghost mobs.
 
 ## Sand Man equipment
 
