@@ -13,7 +13,6 @@ import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
 import java.util.HashSet;
@@ -85,7 +84,6 @@ public class GhostKingEntity extends Monster {
 
         if (dashTicks > 0) {
             this.setDeltaMovement(dashDirection.scale(2.35D).add(0.0D, 0.04D, 0.0D));
-            this.hasImpulse = true;
             ServerLevel serverLevel = (ServerLevel) this.level();
             for (LivingEntity victim : this.level().getEntitiesOfClass(
                     LivingEntity.class, this.getBoundingBox().inflate(0.65D),
