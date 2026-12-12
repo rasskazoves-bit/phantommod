@@ -50,8 +50,8 @@ public class GhostEntity extends Monster {
     public void tick() {
         super.tick();
         // Like other undead mobs, an exposed ghost catches fire in daylight.
-        if (!this.level().isClientSide() && this.isSunBurnTick()) {
-            this.setSecondsOnFire(8);
+        if (!this.level().isClientSide() && (this.level().isDay() && this.level().canSeeSky(this.blockPosition()) && !this.isInWaterRainOrBubble())) {
+            this.setRemainingFireTicks(Math.max(this.getRemainingFireTicks(), 160));
         }
     }
 
