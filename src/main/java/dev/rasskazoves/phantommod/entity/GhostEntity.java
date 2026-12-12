@@ -16,6 +16,8 @@ import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.entity.EquipmentSlot;
+import dev.rasskazoves.phantommod.registry.ModItems;
 import net.minecraft.world.level.Level;
 
 /**
@@ -33,6 +35,28 @@ public class GhostEntity extends Monster {
         this.setDropChance(net.minecraft.world.entity.EquipmentSlot.CHEST, 1.0F);
         this.setDropChance(net.minecraft.world.entity.EquipmentSlot.LEGS, 1.0F);
         this.setDropChance(net.minecraft.world.entity.EquipmentSlot.FEET, 1.0F);
+
+        // A Ghost may appear with pieces of Phantom gear, but never a complete set.
+        int armorPieces = this.random.nextInt(4);
+        EquipmentSlot[] armorSlots = {
+                EquipmentSlot.HEAD, EquipmentSlot.CHEST,
+                EquipmentSlot.LEGS, EquipmentSlot.FEET
+        };
+        net.minecraft.world.item.Item[] armorItems = {
+                ModItems.PHANTOM_HELMET.get(), ModItems.PHANTOM_CHESTPLATE.get(),
+                ModItems.PHANTOM_LEGGINGS.get(), ModItems.PHANTOM_BOOTS.get()
+        };
+        for (int i = 0; i < armorPieces; i++) {
+            int selected = i + this.random.nextInt(armorSlots.length - i);
+            EquipmentSlot slot = armorSlots[selected];
+            armorSlots[selected] = armorSlots[i];
+            armorSlots[i] = slot;
+            this.setItemSlot(slot, new net.minecraft.world.item.ItemStack(armorItems[selected]));
+        }
+        if (this.random.nextInt(5) == 0) {
+            this.setItemSlot(EquipmentSlot.MAINHAND,
+                    new net.minecraft.world.item.ItemStack(ModItems.SCYTHE.get()));
+        }
     }
 
     public static AttributeSupplier.Builder createAttributes() {
