@@ -4,6 +4,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.Mob;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.goal.FloatGoal;
@@ -56,6 +57,21 @@ public class GhostEntity extends Monster {
     @Override
     public void tick() {
         super.tick();
+        if (!this.level().isClientSide()) {
+            // When a target is hidden by terrain, the Ghost phases and flies directly
+            // toward it instead of routing around walls. Restore ordinary physics
+            // as soon as line of sight is clear.
+            LivingEntity target = this.getTarget();
+            boolean phasing = target != null && target.isAlive() && !this.hasLineOfSight(target);
+            this.noPhysics = phasing;
+            this.setNoGravity(phasing);
+            if (phasing) {
+                this.getNavigation().stop();
+                this.getMoveControl().setWantedPosition(
+                        target.getX(), target.getY(), target.getZ(), 1.0D
+                );
+            }
+        }
         // Like other undead mobs, an exposed ghost catches fire in daylight.
         long timeOfDay = Math.floorMod(this.level().getDayTime(), 24000L);
         boolean daytime = timeOfDay < 12000L;
