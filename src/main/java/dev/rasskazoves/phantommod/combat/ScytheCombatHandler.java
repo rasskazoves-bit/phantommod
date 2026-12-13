@@ -11,12 +11,10 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.event.entity.living.LivingDamageEvent;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
-import net.minecraftforge.common.util.Result;
 import net.minecraftforge.eventbus.api.listener.SubscribeEvent;
 
 /**
- * Scythe combat effects implemented on Forge's 1.21.11 LivingDamageEvent.
- * The event is deliberately used instead of older cancellable attack hooks.
+ * Scythe combat and Phantom Hand weapon synergy.
  */
 public final class ScytheCombatHandler {
     private static final int COMBO_WINDOW_TICKS = 40;
@@ -49,41 +47,69 @@ public final class ScytheCombatHandler {
         }
 
         ItemStack weapon = player.getMainHandItem();
-        if (!weapon.is(ModItems.SCYTHE.get())) {
-            combos.remove(player);
-            return;
-        }
+        if (weapon.is(ModItems.SCYTHE.get())) {
+            int now = player.tickCount;
+            UUID targetId = victim.getUUID();
+            ComboState previous = combos.get(player);
+            boolean continuing = previous != null
+                    && previous.targetId.equals(targetId)
+                    && now - previous.lastHitTick <= COMBO_WINDOW_TICKS;
+            int hitNumber = continuing ? previous.hitNumber + 1 : 1;
+            combos.put(player, new ComboState(targetId, now, hitNumber));
 
-        int now = player.tickCount;
-        UUID targetId = victim.getUUID();
-        ComboState previous = combos.get(player);
-        boolean continuing = previous != null
-                && previous.targetId.equals(targetId)
-                && now - previous.lastHitTick <= COMBO_WINDOW_TICKS;
-        int hitNumber = continuing ? previous.hitNumber + 1 : 1;
-        combos.put(player, new ComboState(targetId, now, hitNumber));
-
-        // Heavy base hit; every second consecutive hit is the empowered strike.
-        event.setAmount(event.getAmount() + SCYTHE_BONUS_DAMAGE);
-        if (hitNumber % 2 == 0) {
-            event.setAmount(event.getAmount() * SECOND_HIT_MULTIPLIER);
-        }
-
-        // Airborne strike lunges in the look direction with a short cooldown.
-        Integer lastLunge = lastLungeTicks.get(player);
-        if (!player.onGround() && (lastLunge == null || now - lastLunge >= LUNGE_COOLDOWN_TICKS)) {
-            player.setDeltaMovement(player.getLookAngle().scale(1.25D).add(0.0D, 0.18D, 0.0D));
-            lastLungeTicks.put(player, now);
-        }
-
-        // Phantom Hand synergy: 25% lifesteal, +1 food and +50 scythe durability.
-        if (player.getOffhandItem().is(ModItems.PHANTOM_HAND.get())) {
-            float dealt = event.getAmount();
-            if (dealt > 0.0F) {
-                player.heal(dealt * 0.25F);
-                player.getFoodData().eat(1, 0.0F);
-                weapon.setDamageValue(Math.max(0, weapon.getDamageValue() - 50));
+            event.setAmount(event.getAmount() + SCYTHE_BONUS_DAMAGE);
+            if (hitNumber % 2 == 0) {
+                event.setAmount(event.getAmount() * SECOND_HIT_MULTIPLIER);
             }
+
+            Integer lastLunge = lastLungeTicks.get(player);
+            if (!player.onGround()
+                    && (lastLunge == null || now - lastLunge >= LUNGE_COOLDOWN_TICKS)) {
+                player.setDeltaMovement(player.getLookAngle().scale(1.25D).add(0.0D, 0.18D, 0.0D));
+                lastLungeTicks.put(player, now);
+            }
+        } else {
+            combos.remove(player);
+        }
+
+        // Phantom Hand empowers Phantom weapons: heal for 25% of final hit
+        // damage, restore one food point and repair 50 durability.
+        if (weapon.is(ModItems.SCYTHE.get()) || weapon.is(ModItems.PHANTOM_SWORD.get())) {
+            if (player.getOffhandItem().is(ModItems.PHANTOM_HAND.get())) {
+                float dealt = event.getAmount();
+                if (dealt > 0.0F) {
+                    player.heal(dealt * 0.25F);
+                    player.getFoodData().eat(1, 0.0F);
+                    if (weapon.isDamageableItem()) {
+                        weapon.setDamageValue(Math.max(0, weapon.getDamageValue() - 50));
+                    }
+                }
+            }
+        }
+    }
+
+    // A two-handed scythe reserves the offhand for the parry stance.
+    @SubscribeEvent
+    public void onOffhandItemUse(PlayerInteractEvent.RightClickItem event) {
+        if (event.getHand() == net.minecraft.world.InteractionHand.OFF_HAND
+                && event.getEntity().getMainHandItem().is(ModItems.SCYTHE.get())) {
+            event.setCanceled(true);
+        }
+    }
+
+    @SubscribeEvent
+    public void onOffhandBlockUse(PlayerInteractEvent.RightClickBlock event) {
+        if (event.getHand() == net.minecraft.world.InteractionHand.OFF_HAND
+                && event.getEntity().getMainHandItem().is(ModItems.SCYTHE.get())) {
+            event.setCanceled(true);
+        }
+    }
+
+    @SubscribeEvent
+    public void onOffhandEntityUse(PlayerInteractEvent.EntityInteract event) {
+        if (event.getHand() == net.minecraft.world.InteractionHand.OFF_HAND
+                && event.getEntity().getMainHandItem().is(ModItems.SCYTHE.get())) {
+            event.setCanceled(true);
         }
     }
 
