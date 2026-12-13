@@ -12,12 +12,21 @@ import net.minecraft.client.renderer.entity.state.LivingEntityRenderState;
 import net.minecraft.resources.Identifier;
 
 public final class GhostModel extends EntityModel<LivingEntityRenderState> {
+    private final ModelPart head;
+    private final ModelPart robe;
+    private final ModelPart leftArm;
+    private final ModelPart rightArm;
+
     public static final ModelLayerLocation LAYER_LOCATION = new ModelLayerLocation(
             Identifier.fromNamespaceAndPath("phantommod", "ghost"), "main"
     );
 
     public GhostModel(ModelPart root) {
         super(root);
+        this.head = root.getChild("head");
+        this.robe = root.getChild("robe");
+        this.leftArm = root.getChild("left_arm");
+        this.rightArm = root.getChild("right_arm");
     }
 
     public static LayerDefinition createBodyLayer() {
@@ -156,6 +165,12 @@ public final class GhostModel extends EntityModel<LivingEntityRenderState> {
 
     @Override
     public void setupAnim(LivingEntityRenderState state) {
-        // The Ghost's shroud hangs still; its motion is driven by the entity.
+        // A slow spectral hover and restrained arm sway keep the silhouette alive.
+        float idle = state.ageInTicks * 0.045F;
+        this.head.yRot = state.yRot * ((float) Math.PI / 180.0F);
+        this.head.xRot = state.xRot * ((float) Math.PI / 180.0F);
+        this.robe.y = -15.0F + (float) Math.sin(idle) * 0.35F;
+        this.leftArm.xRot = (float) Math.cos(idle) * 0.08F;
+        this.rightArm.xRot = -(float) Math.cos(idle) * 0.08F;
     }
 }
