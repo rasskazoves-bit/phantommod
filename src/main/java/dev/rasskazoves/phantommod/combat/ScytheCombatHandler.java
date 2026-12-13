@@ -86,6 +86,17 @@ public final class ScytheCombatHandler {
                 }
             }
         }
+
+        // Sand Hand gives melee hits a forceful outward knockback.
+        if (player.getOffhandItem().is(ModItems.SAND_MAN_HAND.get())
+                && !victim.isRemoved() && victim.isAlive()) {
+            double dx = victim.getX() - player.getX();
+            double dz = victim.getZ() - player.getZ();
+            if (dx * dx + dz * dz > 1.0E-6D) {
+                victim.knockback(1.15D, -dx, -dz);
+                victim.hurtMarked = true;
+            }
+        }
     }
 
     // A two-handed scythe reserves the offhand for the parry stance.
