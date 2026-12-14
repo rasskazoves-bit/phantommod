@@ -99,32 +99,23 @@ public final class ScytheCombatHandler {
         }
     }
 
-    // A two-handed scythe reserves the offhand for the parry stance.
+    // EventBus 7 cancellation predicates: true cancels the offhand interaction.
     @SubscribeEvent
-    public void onOffhandItemUse(PlayerInteractEvent.RightClickItem event) {
-        if (event.getHand() == net.minecraft.world.InteractionHand.OFF_HAND
-                && event.getEntity().getMainHandItem().is(ModItems.SCYTHE.get())
-                && event.isCancelable()) {
-            event.setCanceled(true);
-        }
+    public boolean onOffhandItemUse(PlayerInteractEvent.RightClickItem event) {
+        return event.getHand() == net.minecraft.world.InteractionHand.OFF_HAND
+                && event.getEntity().getMainHandItem().is(ModItems.SCYTHE.get());
     }
 
     @SubscribeEvent
-    public void onOffhandBlockUse(PlayerInteractEvent.RightClickBlock event) {
-        if (event.getHand() == net.minecraft.world.InteractionHand.OFF_HAND
-                && event.getEntity().getMainHandItem().is(ModItems.SCYTHE.get())
-                && event.isCancelable()) {
-            event.setCanceled(true);
-        }
+    public boolean onOffhandBlockUse(PlayerInteractEvent.RightClickBlock event) {
+        return event.getHand() == net.minecraft.world.InteractionHand.OFF_HAND
+                && event.getEntity().getMainHandItem().is(ModItems.SCYTHE.get());
     }
 
     @SubscribeEvent
-    public void onOffhandEntityUse(PlayerInteractEvent.EntityInteract event) {
-        if (event.getHand() == net.minecraft.world.InteractionHand.OFF_HAND
-                && event.getEntity().getMainHandItem().is(ModItems.SCYTHE.get())
-                && event.isCancelable()) {
-            event.setCanceled(true);
-        }
+    public boolean onOffhandEntityUse(PlayerInteractEvent.EntityInteract event) {
+        return event.getHand() == net.minecraft.world.InteractionHand.OFF_HAND
+                && event.getEntity().getMainHandItem().is(ModItems.SCYTHE.get());
     }
 
     private static boolean isInFront(Player defender, Entity attacker) {
