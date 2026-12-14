@@ -93,7 +93,14 @@ public final class ScytheCombatHandler {
             double dx = victim.getX() - player.getX();
             double dz = victim.getZ() - player.getZ();
             if (dx * dx + dz * dz > 1.0E-6D) {
-                victim.knockback(1.15D, -dx, -dz);
+                // Push away from the wielder and launch the target high.
+                // Normalize the horizontal direction so diagonal hits have
+                // the same forward strength.
+                double horizontalLength = Math.sqrt(dx * dx + dz * dz);
+                Vec3 launch = new Vec3(dx / horizontalLength, 0.0D, dz / horizontalLength)
+                        .scale(0.85D)
+                        .add(0.0D, 1.35D, 0.0D);
+                victim.setDeltaMovement(victim.getDeltaMovement().add(launch));
                 victim.hurtMarked = true;
             }
         }
