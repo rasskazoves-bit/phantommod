@@ -3,6 +3,9 @@ package dev.rasskazoves.phantommod.entity;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.item.ItemStack;
+import dev.rasskazoves.phantommod.registry.ModItems;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -34,6 +37,20 @@ public class GhostKingEntity extends Monster {
     public GhostKingEntity(EntityType<? extends Monster> type, Level level) {
         super(type, level);
         this.setPersistenceRequired();
+
+        // The Ghost King always wears the complete Phantom armor set and carries
+        // his unique sword. Guaranteed equipment drop chances preserve the set.
+        this.setItemSlot(EquipmentSlot.HEAD, new ItemStack(ModItems.PHANTOM_HELMET.get()));
+        this.setItemSlot(EquipmentSlot.CHEST, new ItemStack(ModItems.PHANTOM_CHESTPLATE.get()));
+        this.setItemSlot(EquipmentSlot.LEGS, new ItemStack(ModItems.PHANTOM_LEGGINGS.get()));
+        this.setItemSlot(EquipmentSlot.FEET, new ItemStack(ModItems.PHANTOM_BOOTS.get()));
+        this.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(ModItems.GHOST_KING_SWORD.get()));
+
+        this.setDropChance(EquipmentSlot.HEAD, 1.0F);
+        this.setDropChance(EquipmentSlot.CHEST, 1.0F);
+        this.setDropChance(EquipmentSlot.LEGS, 1.0F);
+        this.setDropChance(EquipmentSlot.FEET, 1.0F);
+        this.setDropChance(EquipmentSlot.MAINHAND, 1.0F);
     }
 
     public static AttributeSupplier.Builder createAttributes() {
