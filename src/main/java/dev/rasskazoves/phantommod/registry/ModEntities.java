@@ -3,6 +3,7 @@ package dev.rasskazoves.phantommod.registry;
 import dev.rasskazoves.phantommod.PhantomMod;
 import dev.rasskazoves.phantommod.entity.GhostEntity;
 import dev.rasskazoves.phantommod.entity.GhostKingEntity;
+import dev.rasskazoves.phantommod.entity.SandManEntity;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.Identifier;
@@ -22,23 +23,25 @@ public final class ModEntities {
     public static final RegistryObject<EntityType<GhostEntity>> GHOST = ENTITY_TYPES.register(
             "ghost",
             () -> EntityType.Builder.of(GhostEntity::new, MobCategory.MONSTER)
-                    .sized(0.6F, 1.95F)
-                    .clientTrackingRange(8)
-                    .build(ResourceKey.create(
-                            Registries.ENTITY_TYPE,
-                            Identifier.fromNamespaceAndPath(PhantomMod.MOD_ID, "ghost")
-                    ))
+                    .sized(0.6F, 1.95F).clientTrackingRange(8)
+                    .build(ResourceKey.create(Registries.ENTITY_TYPE,
+                            Identifier.fromNamespaceAndPath(PhantomMod.MOD_ID, "ghost")))
     );
 
     public static final RegistryObject<EntityType<GhostKingEntity>> GHOST_KING = ENTITY_TYPES.register(
             "ghost_king",
             () -> EntityType.Builder.of(GhostKingEntity::new, MobCategory.MONSTER)
-                    .sized(1.0F, 2.9F)
-                    .clientTrackingRange(10)
-                    .build(ResourceKey.create(
-                            Registries.ENTITY_TYPE,
-                            Identifier.fromNamespaceAndPath(PhantomMod.MOD_ID, "ghost_king")
-                    ))
+                    .sized(1.0F, 2.9F).clientTrackingRange(10)
+                    .build(ResourceKey.create(Registries.ENTITY_TYPE,
+                            Identifier.fromNamespaceAndPath(PhantomMod.MOD_ID, "ghost_king")))
+    );
+
+    public static final RegistryObject<EntityType<SandManEntity>> SAND_MAN = ENTITY_TYPES.register(
+            "sand_man",
+            () -> EntityType.Builder.of(SandManEntity::new, MobCategory.MONSTER)
+                    .sized(0.9F, 2.4F).clientTrackingRange(10)
+                    .build(ResourceKey.create(Registries.ENTITY_TYPE,
+                            Identifier.fromNamespaceAndPath(PhantomMod.MOD_ID, "sand_man")))
     );
 
     private ModEntities() {}
@@ -51,6 +54,7 @@ public final class ModEntities {
         public static void registerEntityAttributes(EntityAttributeCreationEvent event) {
             event.put(GHOST.get(), GhostEntity.createAttributes().build());
             event.put(GHOST_KING.get(), GhostKingEntity.createAttributes().build());
+            event.put(SAND_MAN.get(), SandManEntity.createAttributes().build());
         }
     }
 }
