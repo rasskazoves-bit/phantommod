@@ -1,6 +1,9 @@
 package dev.rasskazoves.phantommod.entity;
 
 import dev.rasskazoves.phantommod.registry.ModItems;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
@@ -41,6 +44,28 @@ public class SandManEntity extends Monster {
                 .add(Attributes.ATTACK_DAMAGE, 8.0D)
                 .add(Attributes.FOLLOW_RANGE, 32.0D)
                 .add(Attributes.KNOCKBACK_RESISTANCE, 1.0D);
+    }
+
+    /**
+     * The Sand Man's equipped Sand Man Hand launches a victim on a successful
+     * melee hit. The impulse is intentionally strong: a high vertical launch
+     * and a forward shove, rather than ordinary vanilla knockback.
+     */
+    @Override
+    public boolean doHurtTarget(ServerLevel level, Entity target) {
+        boolean hit = super.doHurtTarget(level, target);
+        if (hit && target instanceof net.minecraft.world.entity.LivingEntity livingTarget) {
+            Vec3 forward = livingTarget.position().subtract(this.position()).multiply(1.0D, 0.0D, 1.0D);
+            if (forward.lengthSqr() < 1.0E-6D) {
+                forward = this.getLookAngle().multiply(1.0D, 0.0D, 1.0D);
+            }
+            forward = forward.normalize();
+            // Approximate the requested 5-block forward / 10-block upward launch
+            // as a strong server-side velocity impulse affected by normal gravity.
+            livingTarget.setDeltaMovement(forward.x * 1.15D, 1.35D, forward.z * 1.15D);
+            livingTarget.hasImpulse = true;
+        }
+        return hit;
     }
 
     @Override
