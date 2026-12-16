@@ -63,7 +63,6 @@ public class SandManEntity extends Monster {
             // Approximate the requested 5-block forward / 10-block upward launch
             // as a strong server-side velocity impulse affected by normal gravity.
             livingTarget.setDeltaMovement(forward.x * 1.15D, 1.35D, forward.z * 1.15D);
-            livingTarget.hasImpulse = true;
         }
         return hit;
     }
