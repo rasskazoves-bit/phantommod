@@ -79,7 +79,7 @@ This document records the requested gameplay and visual requirements. It is a de
 - On death, drops only the equipment it actually had equipped (worn armor and held/equipped gear); it does not receive a guaranteed full armor set or unrelated bonus equipment.
 
 ### Sand Man boss
-- Maximum health: 100 HP (50 hearts).
+- Maximum health: 30 HP (15 hearts).
 - Always appears equipped with the complete four-piece Sand armor set and a Sand Man Hand.
 - Uses all abilities and effects of the complete Sand armor set and Sand Man Hand.
 - Has no additional abilities beyond those provided by that equipment.
