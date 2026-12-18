@@ -110,7 +110,7 @@ This document records the requested gameplay and visual requirements. It is a de
 - Undead controlled by the sword follow the player like dogs.
 
 ### Ghost King boss
-- Maximum health: 100 HP (50 hearts).
+- Maximum health: 30 HP (15 hearts).
 - Receives only 50% of incoming damage (50% damage reduction).
 - Attacks with a forward dash: first pauses briefly before the attack, then rapidly moves straight forward.
 - Applies the Phantom Hand effect to every entity along the dash path.
