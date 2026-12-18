@@ -23,7 +23,7 @@ import java.util.Set;
 import java.util.UUID;
 
 /**
- * Ghost King boss: 100 HP, takes half damage and attacks with a pause-then-dash.
+ * Ghost King boss: 30 HP, takes half damage and attacks with a pause-then-dash.
  * The Phantom Hand status effect is not registered in the mod yet; dash collision
  * damage is implemented here, with the status-effect hook left for that feature.
  */
@@ -55,7 +55,7 @@ public class GhostKingEntity extends Monster {
 
     public static AttributeSupplier.Builder createAttributes() {
         return Monster.createMonsterAttributes()
-                .add(Attributes.MAX_HEALTH, 100.0D)
+                .add(Attributes.MAX_HEALTH, 30.0D)
                 .add(Attributes.MOVEMENT_SPEED, 0.28D)
                 .add(Attributes.ATTACK_DAMAGE, 8.0D)
                 .add(Attributes.FOLLOW_RANGE, 32.0D)
