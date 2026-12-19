@@ -19,5 +19,7 @@ public final class ClientModEvents {
     @SubscribeEvent
     public static void registerEntityRenderers(EntityRenderersEvent.RegisterRenderers event) {
         event.registerEntityRenderer(ModEntities.GHOST.get(), GhostRenderer::new);
+        event.registerEntityRenderer(ModEntities.GHOST_KING.get(), GhostRenderer::new);
+        event.registerEntityRenderer(ModEntities.SAND_MAN.get(), GhostRenderer::new);
     }
 }
