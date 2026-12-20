@@ -61,9 +61,10 @@ public class SandManEntity extends Monster {
                 forward = this.getLookAngle().multiply(1.0D, 0.0D, 1.0D);
             }
             forward = forward.normalize();
-            // Approximate the requested 5-block forward / 10-block upward launch
-            // as a strong server-side velocity impulse affected by normal gravity.
-            livingTarget.setDeltaMovement(forward.x * 1.15D, 1.35D, forward.z * 1.15D);
+            // Calibrated for roughly five horizontal blocks and a ten-block
+            // vertical apex under normal airborne drag and gravity. Actual travel
+            // remains subject to collisions and the target's movement effects.
+            livingTarget.setDeltaMovement(forward.x * 0.46D, 1.27D, forward.z * 0.46D);
         }
         return hit;
     }
