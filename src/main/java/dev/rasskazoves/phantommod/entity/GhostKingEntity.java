@@ -1,7 +1,5 @@
 package dev.rasskazoves.phantommod.entity;
 
-import net.minecraft.server.level.ServerLevel;
-import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.ItemStack;
@@ -125,8 +123,4 @@ public class GhostKingEntity extends Monster {
         }
     }
 
-    @Override
-    public boolean hurtServer(ServerLevel level, DamageSource source, float amount) {
-        return super.hurtServer(level, source, amount * 0.5F);
-    }
 }
