@@ -65,6 +65,8 @@ public class SandManEntity extends Monster {
             // vertical apex under normal airborne drag and gravity. Actual travel
             // remains subject to collisions and the target's movement effects.
             livingTarget.setDeltaMovement(forward.x * 0.46D, 1.27D, forward.z * 0.46D);
+            // Ensure the server sends the new velocity to the client immediately.
+            livingTarget.hurtMarked = true;
         }
         return hit;
     }
