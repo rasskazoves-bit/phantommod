@@ -45,11 +45,9 @@ public class GhostKingEntity extends Monster {
         this.setItemSlot(EquipmentSlot.FEET, new ItemStack(ModItems.PHANTOM_BOOTS.get()));
         this.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(ModItems.GHOST_KING_SWORD.get()));
 
-        this.setDropChance(EquipmentSlot.HEAD, 1.0F);
-        this.setDropChance(EquipmentSlot.CHEST, 1.0F);
-        this.setDropChance(EquipmentSlot.LEGS, 1.0F);
-        this.setDropChance(EquipmentSlot.FEET, 1.0F);
-        this.setDropChance(EquipmentSlot.MAINHAND, 1.0F);
+        // The entity loot table is the single source of guaranteed boss drops.
+        // Do not also drop the equipped copies, otherwise every item is duplicated.
+
     }
 
     public static AttributeSupplier.Builder createAttributes() {
