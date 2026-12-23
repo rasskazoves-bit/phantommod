@@ -1,5 +1,6 @@
 package dev.rasskazoves.phantommod.combat;
 
+import dev.rasskazoves.phantommod.entity.GhostKingEntity;
 import dev.rasskazoves.phantommod.registry.ModItems;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.LivingEntity;
@@ -21,7 +22,7 @@ public final class ArmorSetHandler {
     public void onLivingDamage(LivingDamageEvent event) {
         LivingEntity wearer = event.getEntity();
 
-        if (hasFullPhantomSet(wearer) || hasFullSandSet(wearer)) {
+        if (wearer instanceof GhostKingEntity || hasFullPhantomSet(wearer) || hasFullSandSet(wearer)) {
             event.setAmount(event.getAmount() * 0.5F);
         }
     }
