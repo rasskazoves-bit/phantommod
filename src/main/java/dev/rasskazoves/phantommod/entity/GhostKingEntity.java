@@ -1,10 +1,9 @@
 package dev.rasskazoves.phantommod.entity;
 
+import dev.rasskazoves.phantommod.registry.ModItems;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
-import net.minecraft.world.item.ItemStack;
-import dev.rasskazoves.phantommod.registry.ModItems;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -14,6 +13,7 @@ import net.minecraft.world.entity.ai.goal.target.HurtByTargetGoal;
 import net.minecraft.world.entity.ai.goal.target.NearestAttackableTargetGoal;
 import net.minecraft.world.entity.monster.Monster;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 
@@ -22,9 +22,9 @@ import java.util.Set;
 import java.util.UUID;
 
 /**
- * Ghost King boss: 30 HP, takes half damage and attacks with a pause-then-dash.
- * The Phantom Hand status effect is not registered in the mod yet; dash collision
- * damage is implemented here, with the status-effect hook left for that feature.
+ * Ghost King boss: 30 HP, with a pause-then-dash attack.
+ * Dash collision damage is implemented here; the Phantom Hand status effect
+ * is not registered yet and remains a separate feature.
  */
 public class GhostKingEntity extends Monster {
     private int dashCooldown;
@@ -37,8 +37,6 @@ public class GhostKingEntity extends Monster {
         super(type, level);
         this.setPersistenceRequired();
 
-        // The Ghost King always wears the complete Phantom armor set and carries
-        // his unique sword. Guaranteed equipment drop chances preserve the set.
         this.setItemSlot(EquipmentSlot.HEAD, new ItemStack(ModItems.PHANTOM_HELMET.get()));
         this.setItemSlot(EquipmentSlot.CHEST, new ItemStack(ModItems.PHANTOM_CHESTPLATE.get()));
         this.setItemSlot(EquipmentSlot.LEGS, new ItemStack(ModItems.PHANTOM_LEGGINGS.get()));
@@ -46,8 +44,7 @@ public class GhostKingEntity extends Monster {
         this.setItemSlot(EquipmentSlot.MAINHAND, new ItemStack(ModItems.GHOST_KING_SWORD.get()));
 
         // The entity loot table is the single source of guaranteed boss drops.
-        // Do not also drop the equipped copies, otherwise every item is duplicated.
-
+        // Equipped copies must not also drop, or the rewards would be duplicated.
     }
 
     public static AttributeSupplier.Builder createAttributes() {
@@ -97,15 +94,21 @@ public class GhostKingEntity extends Monster {
         }
 
         if (dashTicks > 0) {
-            this.setDeltaMovement(dashDirection.scale(2.35D).add(0.0D, 0.04D, 0.0D));
+            Vec3 dashVelocity = dashDirection.scale(2.35D).add(0.0D, 0.04D, 0.0D);
+            this.setDeltaMovement(dashVelocity);
             ServerLevel serverLevel = (ServerLevel) this.level();
+
+            // Sweep the hitbox along this tick's dash displacement so fast movement
+            // cannot skip targets located between the King's current and next position.
             for (LivingEntity victim : this.level().getEntitiesOfClass(
-                    LivingEntity.class, this.getBoundingBox().inflate(0.65D),
+                    LivingEntity.class,
+                    this.getBoundingBox().expandTowards(dashVelocity).inflate(0.65D),
                     entity -> entity != this && entity.isAlive())) {
                 if (hitDuringDash.add(victim.getUUID())) {
                     victim.hurtServer(serverLevel, this.damageSources().mobAttack(this), 10.0F);
                 }
             }
+
             dashTicks--;
             if (dashTicks == 0) {
                 this.setDeltaMovement(Vec3.ZERO);
@@ -121,5 +124,4 @@ public class GhostKingEntity extends Monster {
             this.getNavigation().stop();
         }
     }
-
 }
