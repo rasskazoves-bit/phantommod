@@ -20,7 +20,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 
 /**
- * Sand Man boss with 100 HP, the complete Sand armor set, and Sand Man Hand.
+ * Sand Man boss with 30 HP, the complete Sand armor set, and Sand Man Hand.
  * Its only combat behavior is ordinary melee using its equipped hand.
  */
 public class SandManEntity extends Monster {
@@ -41,7 +41,7 @@ public class SandManEntity extends Monster {
 
     public static AttributeSupplier.Builder createAttributes() {
         return Monster.createMonsterAttributes()
-                .add(Attributes.MAX_HEALTH, 100.0D)
+                .add(Attributes.MAX_HEALTH, 30.0D)
                 .add(Attributes.MOVEMENT_SPEED, 0.25D)
                 .add(Attributes.ATTACK_DAMAGE, 8.0D)
                 .add(Attributes.FOLLOW_RANGE, 32.0D);
