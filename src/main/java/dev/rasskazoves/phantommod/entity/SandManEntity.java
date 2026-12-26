@@ -35,7 +35,8 @@ public class SandManEntity extends Monster {
         this.setDropChance(EquipmentSlot.CHEST, 1.0F);
         this.setDropChance(EquipmentSlot.LEGS, 1.0F);
         this.setDropChance(EquipmentSlot.FEET, 1.0F);
-        this.setDropChance(EquipmentSlot.MAINHAND, 1.0F);
+        // The Sand Man Hand is part of the boss's kit, not an additional guaranteed drop.
+        this.setDropChance(EquipmentSlot.MAINHAND, 0.0F);
     }
 
     public static AttributeSupplier.Builder createAttributes() {
