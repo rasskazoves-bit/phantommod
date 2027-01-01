@@ -17,6 +17,26 @@ jobs:
       - uses: gradle/actions/setup-gradle@v4
         with:
           gradle-version: '9.3.0'
+      - name: Validate resource JSON
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+
+          files = sorted(Path("src/main/resources").rglob("*.json"))
+          if not files:
+              raise SystemExit("No resource JSON files found")
+          errors = []
+          for path in files:
+              try:
+                  with path.open(encoding="utf-8") as source:
+                      json.load(source)
+              except (OSError, UnicodeError, json.JSONDecodeError) as error:
+                  errors.append(f"{path}: {error}")
+          if errors:
+              raise SystemExit("\n".join(errors))
+          print(f"Validated {len(files)} resource JSON files")
+          PY
       - name: Build
         run: gradle build --no-daemon
       - uses: actions/upload-artifact@v4
