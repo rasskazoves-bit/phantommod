@@ -23,6 +23,17 @@ jobs:
           import json
           from pathlib import Path
 
+          class DuplicateKeyError(ValueError):
+              pass
+
+          def reject_duplicate_keys(pairs):
+              result = {}
+              for key, value in pairs:
+                  if key in result:
+                      raise DuplicateKeyError(f"duplicate key: {key!r}")
+                  result[key] = value
+              return result
+
           files = sorted(Path("src/main/resources").rglob("*.json"))
           if not files:
               raise SystemExit("No resource JSON files found")
@@ -30,8 +41,8 @@ jobs:
           for path in files:
               try:
                   with path.open(encoding="utf-8") as source:
-                      json.load(source)
-              except (OSError, UnicodeError, json.JSONDecodeError) as error:
+                      json.load(source, object_pairs_hook=reject_duplicate_keys)
+              except (OSError, UnicodeError, json.JSONDecodeError, DuplicateKeyError) as error:
                   errors.append(f"{path}: {error}")
           if errors:
               raise SystemExit("\n".join(errors))
